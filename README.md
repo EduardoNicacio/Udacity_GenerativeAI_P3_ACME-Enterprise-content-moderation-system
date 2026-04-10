@@ -8,9 +8,7 @@ What it does:
 - Detects issues like: PII (personally identifiable information), unprofessional tone, unfriendly content, disturbing images/videos, and low-quality media
 - Blocks harmful content and provides detailed explanations for why content was flagged
 
-The app allows a trainee customer agent to interact with a simulated angry customer, played by an LLM. The LLM-customer has bought a product from ACME (the ACME Power Widget Pro) and the product stopped working. The customer agent needs to handle this case by
-chatting with the customer, and every message and content provided by the trainee agent is moderated and observed to make sure all
-communications following company standards.
+The app allows a trainee customer agent to interact with a simulated angry customer, played by an LLM. The LLM-customer has bought a product from ACME (the ACME Power Widget Pro) and the product stopped working. The customer agent needs to handle this case by chatting with the customer, and every message and content provided by the trainee agent is moderated and observed to make sure all communications following company standards.
 
 Architecture:
 
