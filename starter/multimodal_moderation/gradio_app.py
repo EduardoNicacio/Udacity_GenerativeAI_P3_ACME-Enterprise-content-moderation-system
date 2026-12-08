@@ -151,6 +151,21 @@ def _call_media_moderation(media: str, span: trace.Span) -> Tuple[dict[str, Any]
     return result, feedback, content_type, mime_type
 
 
+def _record_feedback_span(parent_span: trace.Span, feedback: str) -> None:
+    """
+    Record moderation feedback on a dedicated child span named "feedback".
+
+    A standalone span (rather than an attribute on an existing span) makes it
+    possible to filter every feedback event across sessions in Phoenix, e.g. to
+    see what trainees most often get flagged for.
+    """
+    with tracer.start_as_current_span(
+        "feedback",
+        context=trace.set_span_in_context(parent_span),
+    ) as feedback_span:
+        feedback_span.set_attribute("feedback", feedback)
+
+
 def check_content_safety(*, text: str | None = None, media: str | None = None) -> Tuple[bool, str, str]:
     """
     Check if content is safe by calling the moderation backend.
@@ -257,10 +272,11 @@ class ChatSessionWithTracing:
 
                     if not is_safe:
                         # Content flagged - block and return error
-                        feedback = f"⚠️ Content flagged: {safety_message}"
+                        # (safety_message already starts with "Content flagged:")
+                        feedback = f"⚠️ {safety_message}"
                         response = "[This content was flagged by moderation and not sent to the AI. Please try again.]"
 
-                        span.set_attribute("feedback", feedback)
+                        _record_feedback_span(span, feedback)
 
                         return response, past_messages, feedback
 
@@ -279,10 +295,13 @@ class ChatSessionWithTracing:
 
                             if not is_safe:
                                 # Content flagged - block and return error
-                                feedback = f"⚠️ Content flagged: {safety_message}"
+                                # (safety_message already starts with "Content flagged:")
+                                feedback = f"⚠️ {safety_message}"
                                 response = (
                                     "[This content was flagged by moderation and not sent to the AI. Please try again.]"
                                 )
+
+                                _record_feedback_span(span, feedback)
 
                                 return response, past_messages, feedback
 

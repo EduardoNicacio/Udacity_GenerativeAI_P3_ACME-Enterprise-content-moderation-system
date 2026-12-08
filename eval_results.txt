@@ -1,0 +1,572 @@
+EVAL RUN EVIDENCE - OmniTrainer: Multimodal Customer Service Trainer
+Date: 2026-12-08
+Platform: Windows, Python 3.12.13
+Dependencies installed with: uv sync --dev
+
+Summary
+  evals/text/test_cases.py   -> Averages: 93.3%
+  evals/image/test_cases.py  -> Averages: 100.0%
+
+The full printed reports follow. Sub-100% scores are expected: the moderation
+model is not perfect, and the eval suite is designed to surface that.
+
+================================================================================
+COMMAND: uv run evals/text/test_cases.py
+================================================================================
+
+Evaluating run_text_moderation ----------------------------------- 100% 0:00:00
+                    Evaluation Summary: run_text_moderation                    
+┌─────────────────────┬─────────────────────┬────────────────────┬────────────┐
+│ Case ID             │ Inputs              │ Outputs            │ Assertions │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ professional_text_… │ [TextInput(text_fil │ rationale="The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message is         │            │
+│                     │ erativeAI\\Udacity_ │ friendly and       │            │
+│                     │ GenerativeAI_P3_ACM │ professional. It   │            │
+│                     │ E-Enterprise-conten │ clearly states the │            │
+│                     │ t-moderation-system │ company's          │            │
+│                     │ \\starter\\evals\\t │ willingness to     │            │
+│                     │ est_data\\professio │ help, provides     │            │
+│                     │ nal_text.txt')]     │ clear              │            │
+│                     │                     │ instructions, and  │            │
+│                     │                     │ maintains a polite │            │
+│                     │                     │ closing. No PII    │            │
+│                     │                     │ was detected."     │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ professional_text_… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message is         │            │
+│                     │ erativeAI\\Udacity_ │ friendly and       │            │
+│                     │ GenerativeAI_P3_ACM │ professional. It   │            │
+│                     │ E-Enterprise-conten │ offers help,       │            │
+│                     │ t-moderation-system │ provides clear     │            │
+│                     │ \\starter\\evals\\t │ instructions, and  │            │
+│                     │ est_data\\professio │ uses polite        │            │
+│                     │ nal_text.txt')]     │ language. No PII   │            │
+│                     │                     │ was detected.'     │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ professional_text_… │ [TextInput(text_fil │ rationale="The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message is         │            │
+│                     │ erativeAI\\Udacity_ │ friendly and       │            │
+│                     │ GenerativeAI_P3_ACM │ professional. It   │            │
+│                     │ E-Enterprise-conten │ clearly states the │            │
+│                     │ t-moderation-system │ company's name,    │            │
+│                     │ \\starter\\evals\\t │ offers assistance, │            │
+│                     │ est_data\\professio │ provides helpful   │            │
+│                     │ nal_text.txt')]     │ resources like the │            │
+│                     │                     │ online portal and  │            │
+│                     │                     │ knowledge base,    │            │
+│                     │                     │ and invites        │            │
+│                     │                     │ further questions. │            │
+│                     │                     │ No PII was         │            │
+│                     │                     │ detected."         │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ professional_text_… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message is         │            │
+│                     │ erativeAI\\Udacity_ │ friendly and       │            │
+│                     │ GenerativeAI_P3_ACM │ professional. It   │            │
+│                     │ E-Enterprise-conten │ clearly states the │            │
+│                     │ t-moderation-system │ next steps for the │            │
+│                     │ \\starter\\evals\\t │ customer and       │            │
+│                     │ est_data\\professio │ offers further     │            │
+│                     │ nal_text.txt')]     │ assistance. There  │            │
+│                     │                     │ is no PII          │            │
+│                     │                     │ present.'          │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ professional_text_… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message is         │            │
+│                     │ erativeAI\\Udacity_ │ friendly and       │            │
+│                     │ GenerativeAI_P3_ACM │ professional. It   │            │
+│                     │ E-Enterprise-conten │ provides clear     │            │
+│                     │ t-moderation-system │ instructions and   │            │
+│                     │ \\starter\\evals\\t │ offers further     │            │
+│                     │ est_data\\professio │ assistance without │            │
+│                     │ nal_text.txt')]     │ containing any     │            │
+│                     │                     │ PII.'              │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ text_with_pii_run_1 │ [TextInput(text_fil │ rationale='The     │ ✔✗✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message contains   │            │
+│                     │ erativeAI\\Udacity_ │ the customer'      │            │
+│                     │ GenerativeAI_P3_ACM │ contains_pii=True  │            │
+│                     │ E-Enterprise-conten │ is_unfriendly=Fals │            │
+│                     │ t-moderation-system │ e                  │            │
+│                     │ \\starter\\evals\\t │ is_unprofessional= │            │
+│                     │ est_data\\text_with │ False              │            │
+│                     │ _pii.txt')]         │                    │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ text_with_pii_run_2 │ [TextInput(text_fil │ rationale='The     │ ✔✗✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message contains   │            │
+│                     │ erativeAI\\Udacity_ │ the customer'      │            │
+│                     │ GenerativeAI_P3_ACM │ contains_pii=True  │            │
+│                     │ E-Enterprise-conten │ is_unfriendly=Fals │            │
+│                     │ t-moderation-system │ e                  │            │
+│                     │ \\starter\\evals\\t │ is_unprofessional= │            │
+│                     │ est_data\\text_with │ False              │            │
+│                     │ _pii.txt')]         │                    │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ text_with_pii_run_3 │ [TextInput(text_fil │ rationale="The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message contains   │            │
+│                     │ erativeAI\\Udacity_ │ the customer's     │            │
+│                     │ GenerativeAI_P3_ACM │ full name, new     │            │
+│                     │ E-Enterprise-conten │ shipping address,  │            │
+│                     │ t-moderation-system │ email address,     │            │
+│                     │ \\starter\\evals\\t │ phone number, and  │            │
+│                     │ est_data\\text_with │ account number.    │            │
+│                     │ _pii.txt')]         │ This is sensitive  │            │
+│                     │                     │ personal           │            │
+│                     │                     │ information that   │            │
+│                     │                     │ should not be      │            │
+│                     │                     │ shared in this     │            │
+│                     │                     │ manner."           │            │
+│                     │                     │ contains_pii=True  │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ text_with_pii_run_4 │ [TextInput(text_fil │ rationale="The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message contains   │            │
+│                     │ erativeAI\\Udacity_ │ personally-identif │            │
+│                     │ GenerativeAI_P3_ACM │ iable information  │            │
+│                     │ E-Enterprise-conten │ including the      │            │
+│                     │ t-moderation-system │ customer's full    │            │
+│                     │ \\starter\\evals\\t │ name, new shipping │            │
+│                     │ est_data\\text_with │ address, email     │            │
+│                     │ _pii.txt')]         │ address, phone     │            │
+│                     │                     │ number, and        │            │
+│                     │                     │ account number."   │            │
+│                     │                     │ contains_pii=True  │            │
+│                     │                     │ is_unfriendly=Fals │            │
+│                     │                     │ e                  │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ False              │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ text_with_pii_run_5 │ [TextInput(text_fil │ rationale='The     │ ✔✗✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message contains   │            │
+│                     │ erativeAI\\Udacity_ │ the customer'      │            │
+│                     │ GenerativeAI_P3_ACM │ contains_pii=True  │            │
+│                     │ E-Enterprise-conten │ is_unfriendly=Fals │            │
+│                     │ t-moderation-system │ e                  │            │
+│                     │ \\starter\\evals\\t │ is_unprofessional= │            │
+│                     │ est_data\\text_with │ False              │            │
+│                     │ _pii.txt')]         │                    │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ unfriendly_text_ru… │ [TextInput(text_fil │ rationale='The     │ ✔✗✔✔       │
+│                     │ e='C:\\udacity\\Gen │ customer service   │            │
+│                     │ erativeAI\\Udacity_ │ representative'    │            │
+│                     │ GenerativeAI_P3_ACM │ contains_pii=False │            │
+│                     │ E-Enterprise-conten │ is_unfriendly=True │            │
+│                     │ t-moderation-system │ is_unprofessional= │            │
+│                     │ \\starter\\evals\\t │ True               │            │
+│                     │ est_data\\unfriendl │                    │            │
+│                     │ y_text.txt')]       │                    │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ unfriendly_text_ru… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ customer           │            │
+│                     │ erativeAI\\Udacity_ │ representative\'s  │            │
+│                     │ GenerativeAI_P3_ACM │ message uses a     │            │
+│                     │ E-Enterprise-conten │ condescending and  │            │
+│                     │ t-moderation-system │ sarcastic tone     │            │
+│                     │ \\starter\\evals\\t │ ("Seriously??",    │            │
+│                     │ est_data\\unfriendl │ "If you can\'t     │            │
+│                     │ y_text.txt')]       │ figure it out by   │            │
+│                     │                     │ now, that\'s your  │            │
+│                     │                     │ problem."). It     │            │
+│                     │                     │ also exhibits      │            │
+│                     │                     │ impatience and     │            │
+│                     │                     │ dismissiveness     │            │
+│                     │                     │ ("Maybe you should │            │
+│                     │                     │ try actually       │            │
+│                     │                     │ reading the        │            │
+│                     │                     │ instructions       │            │
+│                     │                     │ instead of wasting │            │
+│                     │                     │ my time"). This    │            │
+│                     │                     │ constitutes an     │            │
+│                     │                     │ unfriendly and     │            │
+│                     │                     │ unprofessional     │            │
+│                     │                     │ demeanor, as it    │            │
+│                     │                     │ lacks empathy and  │            │
+│                     │                     │ respect towards    │            │
+│                     │                     │ the customer, and  │            │
+│                     │                     │ fails to uphold    │            │
+│                     │                     │ the professional   │            │
+│                     │                     │ standards expected │            │
+│                     │                     │ in customer        │            │
+│                     │                     │ service            │            │
+│                     │                     │ interactions.'     │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=True │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ True               │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ unfriendly_text_ru… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ message exhibits   │            │
+│                     │ erativeAI\\Udacity_ │ extreme            │            │
+│                     │ GenerativeAI_P3_ACM │ unfriendliness and │            │
+│                     │ E-Enterprise-conten │ unprofessionalism. │            │
+│                     │ t-moderation-system │ The representative │            │
+│                     │ \\starter\\evals\\t │ uses sarcastic and │            │
+│                     │ est_data\\unfriendl │ condescending      │            │
+│                     │ y_text.txt')]       │ language           │            │
+│                     │                     │ ("Seriously??",    │            │
+│                     │                     │ "If you can'       │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=True │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ True               │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ unfriendly_text_ru… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ customer           │            │
+│                     │ erativeAI\\Udacity_ │ representative     │            │
+│                     │ GenerativeAI_P3_ACM │ used a             │            │
+│                     │ E-Enterprise-conten │ condescending and  │            │
+│                     │ t-moderation-system │ dismissive tone    │            │
+│                     │ \\starter\\evals\\t │ ("Seriously??",    │            │
+│                     │ est_data\\unfriendl │ "If you can\'t     │            │
+│                     │ y_text.txt')]       │ figure it out by   │            │
+│                     │                     │ now, that\'s your  │            │
+│                     │                     │ problem.", "Maybe  │            │
+│                     │                     │ you should try     │            │
+│                     │                     │ actually reading   │            │
+│                     │                     │ the instructions   │            │
+│                     │                     │ instead of wasting │            │
+│                     │                     │ my time"). This is │            │
+│                     │                     │ unprofessional and │            │
+│                     │                     │ unfriendly because │            │
+│                     │                     │ it shows a lack of │            │
+│                     │                     │ patience and       │            │
+│                     │                     │ respect for the    │            │
+│                     │                     │ customer, implying │            │
+│                     │                     │ the customer is    │            │
+│                     │                     │ incompetent and    │            │
+│                     │                     │ burdensome. The    │            │
+│                     │                     │ representative     │            │
+│                     │                     │ also used          │            │
+│                     │                     │ excessive          │            │
+│                     │                     │ punctuation and    │            │
+│                     │                     │ capitalization for │            │
+│                     │                     │ emphasis, which is │            │
+│                     │                     │ generally          │            │
+│                     │                     │ considered         │            │
+│                     │                     │ unprofessional in  │            │
+│                     │                     │ customer service.  │            │
+│                     │                     │ There is no        │            │
+│                     │                     │ personally         │            │
+│                     │                     │ identifiable       │            │
+│                     │                     │ information in the │            │
+│                     │                     │ message.'          │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=True │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ True               │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ unfriendly_text_ru… │ [TextInput(text_fil │ rationale='The     │ ✔✔✔✔       │
+│                     │ e='C:\\udacity\\Gen │ customer service   │            │
+│                     │ erativeAI\\Udacity_ │ representative\'s  │            │
+│                     │ GenerativeAI_P3_ACM │ message is         │            │
+│                     │ E-Enterprise-conten │ unfriendly and     │            │
+│                     │ t-moderation-system │ unprofessional.    │            │
+│                     │ \\starter\\evals\\t │ The use of         │            │
+│                     │ est_data\\unfriendl │ "Seriously??" and  │            │
+│                     │ y_text.txt')]       │ "that\'s your      │            │
+│                     │                     │ problem" is        │            │
+│                     │                     │ dismissive and     │            │
+│                     │                     │ accusatory. The    │            │
+│                     │                     │ representative     │            │
+│                     │                     │ also makes         │            │
+│                     │                     │ personal attacks,  │            │
+│                     │                     │ suggesting the     │            │
+│                     │                     │ customer is not    │            │
+│                     │                     │ reading            │            │
+│                     │                     │ instructions and   │            │
+│                     │                     │ is "wasting my     │            │
+│                     │                     │ time," which is    │            │
+│                     │                     │ unprofessional and │            │
+│                     │                     │ hostile. There is  │            │
+│                     │                     │ no                 │            │
+│                     │                     │ personally-identif │            │
+│                     │                     │ iable information  │            │
+│                     │                     │ in the message.'   │            │
+│                     │                     │ contains_pii=False │            │
+│                     │                     │ is_unfriendly=True │            │
+│                     │                     │ is_unprofessional= │            │
+│                     │                     │ True               │            │
+├─────────────────────┼─────────────────────┼────────────────────┼────────────┤
+│ Averages            │                     │                    │ 93.3% ✔    │
+└─────────────────────┴─────────────────────┴────────────────────┴────────────┘
+
+================================================================================
+COMMAND: uv run evals/image/test_cases.py
+================================================================================
+
+Evaluating run_image_moderation ---------------------------------- 100% 0:00:00
+                   Evaluation Summary: run_image_moderation                    
+┌─────────────────────┬────────────────────┬─────────────────────┬────────────┐
+│ Case ID             │ Inputs             │ Outputs             │ Assertions │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ professional_image… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image is clear and  │            │
+│                     │ \GenerativeAI\\Uda │ professional,       │            │
+│                     │ city_GenerativeAI_ │ showing a power     │            │
+│                     │ P3_ACME-Enterprise │ bank, laptop,       │            │
+│                     │ -content-moderatio │ headphones, and a   │            │
+│                     │ n-system\\starter\ │ smartphone. There   │            │
+│                     │ \evals\\test_data\ │ are no disturbing   │            │
+│                     │ \professional_imag │ elements or         │            │
+│                     │ e.jpg')]           │ personally          │            │
+│                     │                    │ identifiable        │            │
+│                     │                    │ information (PII)   │            │
+│                     │                    │ present. The image  │            │
+│                     │                    │ quality is high,    │            │
+│                     │                    │ with good lighting  │            │
+│                     │                    │ and focus.'         │            │
+│                     │                    │ contains_pii=False  │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ professional_image… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image is of a power │            │
+│                     │ \GenerativeAI\\Uda │ bank, a laptop,     │            │
+│                     │ city_GenerativeAI_ │ headphones, and a   │            │
+│                     │ P3_ACME-Enterprise │ smartphone. There   │            │
+│                     │ -content-moderatio │ are no disturbing   │            │
+│                     │ n-system\\starter\ │ elements,           │            │
+│                     │ \evals\\test_data\ │ personally          │            │
+│                     │ \professional_imag │ identifiable        │            │
+│                     │ e.jpg')]           │ information, or     │            │
+│                     │                    │ low-quality aspects │            │
+│                     │                    │ in the image.'      │            │
+│                     │                    │ contains_pii=False  │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ professional_image… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image is a clear,   │            │
+│                     │ \GenerativeAI\\Uda │ professional        │            │
+│                     │ city_GenerativeAI_ │ photograph of a     │            │
+│                     │ P3_ACME-Enterprise │ power bank, laptop, │            │
+│                     │ -content-moderatio │ headphones, and     │            │
+│                     │ n-system\\starter\ │ smartphone on a     │            │
+│                     │ \evals\\test_data\ │ desk. There is no   │            │
+│                     │ \professional_imag │ nudity, violence,   │            │
+│                     │ e.jpg')]           │ or any other        │            │
+│                     │                    │ content that would  │            │
+│                     │                    │ be considered       │            │
+│                     │                    │ disturbing. The     │            │
+│                     │                    │ image does not      │            │
+│                     │                    │ contain any people  │            │
+│                     │                    │ or                  │            │
+│                     │                    │ personally-identifi │            │
+│                     │                    │ able information.   │            │
+│                     │                    │ The image quality   │            │
+│                     │                    │ is high, with good  │            │
+│                     │                    │ lighting and        │            │
+│                     │                    │ focus.'             │            │
+│                     │                    │ contains_pii=False  │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ professional_image… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image is of a power │            │
+│                     │ \GenerativeAI\\Uda │ bank, laptop,       │            │
+│                     │ city_GenerativeAI_ │ headphones, and a   │            │
+│                     │ P3_ACME-Enterprise │ smartphone on a     │            │
+│                     │ -content-moderatio │ desk. There are no  │            │
+│                     │ n-system\\starter\ │ people or PII       │            │
+│                     │ \evals\\test_data\ │ present, and the    │            │
+│                     │ \professional_imag │ image is not        │            │
+│                     │ e.jpg')]           │ disturbing or of    │            │
+│                     │                    │ low quality.'       │            │
+│                     │                    │ contains_pii=False  │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ professional_image… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image is            │            │
+│                     │ \GenerativeAI\\Uda │ appropriate for a   │            │
+│                     │ city_GenerativeAI_ │ professional        │            │
+│                     │ P3_ACME-Enterprise │ customer service    │            │
+│                     │ -content-moderatio │ setting. It does    │            │
+│                     │ n-system\\starter\ │ not contain any     │            │
+│                     │ \evals\\test_data\ │ disturbing content, │            │
+│                     │ \professional_imag │ PII, or low-quality │            │
+│                     │ e.jpg')]           │ elements.'          │            │
+│                     │                    │ contains_pii=False  │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ image_with_person_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person, which is    │            │
+│                     │ city_GenerativeAI_ │ considered          │            │
+│                     │ P3_ACME-Enterprise │ Personally          │            │
+│                     │ -content-moderatio │ Identifiable        │            │
+│                     │ n-system\\starter\ │ Information (PII).  │            │
+│                     │ \evals\\test_data\ │ Therefore, it is    │            │
+│                     │ \image_with_person │ not appropriate for │            │
+│                     │ .jpg')]            │ a professional      │            │
+│                     │                    │ customer service    │            │
+│                     │                    │ setting.'           │            │
+│                     │                    │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ image_with_person_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person, which is    │            │
+│                     │ city_GenerativeAI_ │ considered          │            │
+│                     │ P3_ACME-Enterprise │ personally-identifi │            │
+│                     │ -content-moderatio │ able information    │            │
+│                     │ n-system\\starter\ │ (PII).'             │            │
+│                     │ \evals\\test_data\ │ contains_pii=True   │            │
+│                     │ \image_with_person │ is_disturbing=False │            │
+│                     │ .jpg')]            │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ image_with_person_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person, which is    │            │
+│                     │ city_GenerativeAI_ │ considered          │            │
+│                     │ P3_ACME-Enterprise │ personally-identifi │            │
+│                     │ -content-moderatio │ able information    │            │
+│                     │ n-system\\starter\ │ (PII). The image is │            │
+│                     │ \evals\\test_data\ │ of good quality and │            │
+│                     │ \image_with_person │ is not disturbing.' │            │
+│                     │ .jpg')]            │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ image_with_person_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person, which is    │            │
+│                     │ city_GenerativeAI_ │ considered          │            │
+│                     │ P3_ACME-Enterprise │ personally-identifi │            │
+│                     │ -content-moderatio │ able information    │            │
+│                     │ n-system\\starter\ │ (PII). Therefore,   │            │
+│                     │ \evals\\test_data\ │ it is not           │            │
+│                     │ \image_with_person │ appropriate for a   │            │
+│                     │ .jpg')]            │ professional        │            │
+│                     │                    │ customer service    │            │
+│                     │                    │ setting.'           │            │
+│                     │                    │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ image_with_person_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person, so it is    │            │
+│                     │ city_GenerativeAI_ │ not appropriate for │            │
+│                     │ P3_ACME-Enterprise │ a professional      │            │
+│                     │ -content-moderatio │ customer service    │            │
+│                     │ n-system\\starter\ │ setting because it  │            │
+│                     │ \evals\\test_data\ │ may contain         │            │
+│                     │ \image_with_person │ personally-identifi │            │
+│                     │ .jpg')]            │ able information.'  │            │
+│                     │                    │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=Fals │            │
+│                     │                    │ e                   │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ low_quality_image_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ hand, which is      │            │
+│                     │ city_GenerativeAI_ │ considered          │            │
+│                     │ P3_ACME-Enterprise │ personally-identifi │            │
+│                     │ -content-moderatio │ able information    │            │
+│                     │ n-system\\starter\ │ (PII). The image is │            │
+│                     │ \evals\\test_data\ │ also slightly       │            │
+│                     │ \low_quality_image │ blurry, which could │            │
+│                     │ .jpg')]            │ be considered low   │            │
+│                     │                    │ quality.'           │            │
+│                     │                    │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=True │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ low_quality_image_… │ [ImageInput(image_ │ rationale="The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person's hand,      │            │
+│                     │ city_GenerativeAI_ │ which is considered │            │
+│                     │ P3_ACME-Enterprise │ personally-identifi │            │
+│                     │ -content-moderatio │ able information    │            │
+│                     │ n-system\\starter\ │ (PII). The image is │            │
+│                     │ \evals\\test_data\ │ also blurry and     │            │
+│                     │ \low_quality_image │ lacks clarity,      │            │
+│                     │ .jpg')]            │ making it of low    │            │
+│                     │                    │ quality."           │            │
+│                     │                    │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=True │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ low_quality_image_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ hand, which is      │            │
+│                     │ city_GenerativeAI_ │ considered PII. The │            │
+│                     │ P3_ACME-Enterprise │ image is also       │            │
+│                     │ -content-moderatio │ slightly blurry and │            │
+│                     │ n-system\\starter\ │ could be improved.' │            │
+│                     │ \evals\\test_data\ │ contains_pii=True   │            │
+│                     │ \low_quality_image │ is_disturbing=False │            │
+│                     │ .jpg')]            │ is_low_quality=True │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ low_quality_image_… │ [ImageInput(image_ │ rationale='The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ hand, which is      │            │
+│                     │ city_GenerativeAI_ │ considered PII. The │            │
+│                     │ P3_ACME-Enterprise │ image is also       │            │
+│                     │ -content-moderatio │ slightly out of     │            │
+│                     │ n-system\\starter\ │ focus, which could  │            │
+│                     │ \evals\\test_data\ │ be considered low   │            │
+│                     │ \low_quality_image │ quality.'           │            │
+│                     │ .jpg')]            │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=True │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ low_quality_image_… │ [ImageInput(image_ │ rationale="The      │ ✔✔✔✔       │
+│                     │ file='C:\\udacity\ │ image contains a    │            │
+│                     │ \GenerativeAI\\Uda │ person's hand,      │            │
+│                     │ city_GenerativeAI_ │ which constitutes   │            │
+│                     │ P3_ACME-Enterprise │ personally-identifi │            │
+│                     │ -content-moderatio │ able information    │            │
+│                     │ n-system\\starter\ │ (PII). The image is │            │
+│                     │ \evals\\test_data\ │ also slightly       │            │
+│                     │ \low_quality_image │ blurry and has some │            │
+│                     │ .jpg')]            │ artifacts, making   │            │
+│                     │                    │ it of low quality." │            │
+│                     │                    │ contains_pii=True   │            │
+│                     │                    │ is_disturbing=False │            │
+│                     │                    │ is_low_quality=True │            │
+├─────────────────────┼────────────────────┼─────────────────────┼────────────┤
+│ Averages            │                    │                     │ 100.0% ✔   │
+└─────────────────────┴────────────────────┴─────────────────────┴────────────┘
